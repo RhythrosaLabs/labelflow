@@ -58,6 +58,10 @@ export default function MainContent({ activeSection }) {
         </div>
       </header>
 
+      <div className="demo-mode-notice" role="note">
+        <strong>Demo mode</strong> · Example data and simulated AI responses. No live artist analytics or AI account is connected.
+      </div>
+
       {SectionComponent ? (
         <SectionComponent />
       ) : (
