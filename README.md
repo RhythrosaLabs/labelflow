@@ -1,6 +1,6 @@
 # LabelFlow 🎵
 
-**The ultimate record label management platform** built for modern independent labels. Manage artists, plan campaigns, track analytics, generate AI-powered content, and run complete label operations — all in one sleek React application.
+**The ultimate record label management platform** built for modern independent labels. Explore artist management, campaign planning, analytics and AI workflow concepts in a React demo for independent labels. The current React app uses example data and simulated AI responses; it is not connected to real label analytics or an AI provider.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://rhythrosalabs.github.io/labelflow)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://react.dev)
@@ -11,7 +11,7 @@
 
 ## ✨ Features
 
-LabelFlow ships with **15 fully functional modules** out of the box:
+LabelFlow demonstrates **15 modules** using local example data:
 
 | Module | Description |
 |--------|-------------|
@@ -88,7 +88,7 @@ LabelFlow ships with **15 fully functional modules** out of the box:
 
 ### Prerequisites
 
-- **Node.js** ≥ 18 ([download](https://nodejs.org))
+- **Node.js** ≥ 22.12 ([download](https://nodejs.org))
 - **npm** ≥ 9 (bundled with Node)
 
 ### Installation
@@ -99,13 +99,9 @@ git clone https://github.com/RhythrosaLabs/labelflow.git
 cd labelflow/labelflow-react
 
 # 2. Install dependencies
-npm install
+npm ci
 
-# 3. (Optional) Configure environment variables
-cp .env.example .env
-# Edit .env with your values
-
-# 4. Start development server
+# 3. Start development server
 npm run dev
 ```
 
@@ -116,25 +112,14 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 ```bash
 npm run build       # outputs to dist/
 npm run preview     # preview production build locally
+npm test            # run export and URL security regression tests
 ```
 
 ---
 
 ## ⚙️ Configuration
 
-Copy `.env.example` to `.env` and fill in the values for any AI integrations you want to enable:
-
-```bash
-cp labelflow-react/.env.example labelflow-react/.env
-```
-
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `VITE_OPENAI_API_KEY` | OpenAI API key for live AI generation | Optional |
-| `VITE_APP_NAME` | Overrides the app display name | Optional |
-
-> ⚠️ **Security:** Never commit your `.env` file. It is excluded via `.gitignore`. All API keys must be prefixed with `VITE_` to be exposed to the browser — never use server-side secrets in a Vite frontend.
-
+The React demo does not require API keys or environment configuration. Its AI responses and analytics are simulated. Do not put provider keys in variables prefixed with `VITE_`: Vite exposes those variables to client-side code. A future live integration should use a server-side proxy with authentication and rate limiting, keeping API keys on the server.
 ---
 
 ## 🗂️ Project Structure
@@ -184,7 +169,7 @@ labelflow/
 |-------|-----------|
 | Framework | [React 19](https://react.dev) |
 | Build Tool | [Vite 7](https://vite.dev) |
-| Charts | [Chart.js](https://chartjs.org) (CDN) |
+| Charts | [Chart.js](https://chartjs.org) (bundled dependency) |
 | Icons | [Font Awesome 6](https://fontawesome.com) (CDN) |
 | Fonts | [Google Fonts – Inter](https://fonts.google.com/specimen/Inter) |
 | Styling | Custom CSS design system (dark theme, CSS variables) |
@@ -194,12 +179,11 @@ labelflow/
 
 ## 🔒 Security
 
-- **No secrets are committed** — all sensitive keys go in `.env` (gitignored)
-- **No external API calls** by default — all AI responses are simulated locally, keeping the app safe to open-source
-- **XSS prevention** — user-generated HTML is only rendered where explicitly safe via `dangerouslySetInnerHTML` on static data
-- **No telemetry** — the app makes no external network requests unless you configure an API key
-- **CDN integrity** — Font Awesome is loaded with `integrity` and `crossorigin` attributes for subresource integrity
-
+- **No API credentials are needed** for the React demo. Keep all secret-bearing `.env*` files out of version control, and never expose provider keys to the frontend.
+- **Local simulations** — the demo uses example data and does not call an AI provider or live analytics service. It does load external presentation resources (fonts, icons, and example images).
+- **Text rendering** — activity descriptions are rendered as React text and emphasis, not injected HTML.
+- **Dependency maintenance** — use `npm ci` for reproducible installs; review `npm audit` and update compatible dependencies before exposing a development server. Serve the development server on loopback only.
+- **CDN integrity** — Font Awesome is loaded with `integrity` and `crossorigin` attributes; Chart.js is bundled from the pinned lockfile.
 ---
 
 ## 🤝 Contributing

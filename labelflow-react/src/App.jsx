@@ -15,7 +15,7 @@ const AI_RESPONSES = [
 function FloatingAI() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: "ai", text: "Hi! I'm your LabelFlow AI. Ask me anything about your label." },
+    { role: "ai", text: "Hi! This is the LabelFlow AI demo. Try a question to see a simulated response." },
   ]);
   const [input, setInput] = useState("");
   const endRef = useRef(null);
@@ -41,7 +41,7 @@ function FloatingAI() {
       {open && (
         <div className="floating-ai-panel">
           <div className="floating-ai-header">
-            <h3>AI Assistant</h3>
+            <h3>AI Assistant Demo</h3>
             <button className="close-btn" onClick={() => setOpen(false)}>
               <i className="fas fa-times"></i>
             </button>

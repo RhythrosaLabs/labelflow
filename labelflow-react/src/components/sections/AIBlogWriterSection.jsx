@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { blogHtml, downloadText } from "../../utils/safeExport";
 
 const TONES = ["Professional","Casual","Formal","Creative","Persuasive"];
 const SAMPLE_BLOGS = [
@@ -79,9 +80,7 @@ export default function AIBlogWriterSection() {
   };
 
   const downloadHtml = () => {
-    const html = `<!DOCTYPE html><html><head><title>${title}</title></head><body><h1>${title}</h1><div>${content.replace(/\n/g, "<br>")}</div></body></html>`;
-    const blob = new Blob([html], { type: "text/html" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${title || "blog"}.html`; a.click();
+    downloadText(blogHtml(title, content), "text/html;charset=utf-8", `${title || "blog"}.html`);
   };
 
   const execCmd = (cmd) => { document.execCommand(cmd, false, null); };

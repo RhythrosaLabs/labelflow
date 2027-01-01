@@ -263,3 +263,16 @@
     transform: translateY(0);
   }
 }
+
+.demo-mode-notice {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #465e57;
+  border-radius: 10px;
+  background: rgba(78, 205, 196, 0.07);
+  color: #c9d9d5;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.demo-mode-notice strong { color: #80e2d5; }
