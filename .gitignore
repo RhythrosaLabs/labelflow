@@ -17,9 +17,8 @@ build/
 
 # Environment variables — NEVER commit these
 .env
-.env.local
-.env.*.local
-.env.production
+.env.*
+!.env.example
 *.local
 
 # Editor / IDE
