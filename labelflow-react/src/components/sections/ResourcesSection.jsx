@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { safeResourceUrl } from "../../utils/safeExport";
 
 const CATEGORIES = ["Links","Documents","Media","References"];
 const CAT_ICONS = { Links: "fa-link", Documents: "fa-file-alt", Media: "fa-video", References: "fa-book" };
@@ -18,13 +19,17 @@ export default function ResourcesSection() {
   const [resources, setResources] = useState(initialResources);
   const [selectedCat, setSelectedCat] = useState("all");
   const [showModal, setShowModal] = useState(false);
+  const [formError, setFormError] = useState("");
   const [form, setForm] = useState({ title: "", category: "Links", url: "" });
 
   const visible = selectedCat === "all" ? resources : resources.filter(r => r.category === selectedCat);
 
   const save = () => {
     if (!form.title.trim()) return;
-    setResources(rs => [...rs, { ...form, id: Date.now(), date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) }]);
+    const url = safeResourceUrl(form.url);
+    if (form.url.trim() && !url) { setFormError("Enter a valid http:// or https:// URL without embedded credentials."); return; }
+    setFormError("");
+    setResources(rs => [...rs, { ...form, url, id: Date.now(), date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) }]);
     setForm({ title: "", category: "Links", url: "" });
     setShowModal(false);
   };
@@ -35,7 +40,7 @@ export default function ResourcesSection() {
     <section id="resources" className="content-section active">
       <div className="section-header">
         <div><h1>Resources</h1><p>Links, documents, and references</p></div>
-        <button className="btn-primary" onClick={() => setShowModal(true)}><i className="fas fa-plus"></i> Add Resource</button>
+        <button className="btn-primary" onClick={() => { setFormError(""); setShowModal(true); }}><i className="fas fa-plus"></i> Add Resource</button>
       </div>
       <div className="resources-grid">
         <div className="resource-categories">
@@ -61,7 +66,7 @@ export default function ResourcesSection() {
                 <p>{r.category} · {r.date}</p>
               </div>
               <div className="resource-actions">
-                {r.url !== "#" && <a href={r.url} target="_blank" rel="noreferrer" className="btn-secondary btn-sm"><i className="fas fa-external-link-alt"></i></a>}
+                {safeResourceUrl(r.url) && <a href={safeResourceUrl(r.url)} target="_blank" rel="noreferrer" className="btn-secondary btn-sm"><i className="fas fa-external-link-alt"></i></a>}
                 <button className="btn-secondary btn-sm" onClick={() => remove(r.id)}><i className="fas fa-trash"></i></button>
               </div>
             </div>
@@ -84,6 +89,7 @@ export default function ResourcesSection() {
                 </select>
               </div>
               <div className="form-group"><label>URL (optional)</label><input className="text-input" value={form.url} onChange={e => setForm(f => ({ ...f, url: e.target.value }))} placeholder="https://..." /></div>
+              {formError && <p role="alert" style={{ color: "#ff9696" }}>{formError}</p>}
               <button className="btn-primary" onClick={save}>Save Resource</button>
             </div>
           </div>

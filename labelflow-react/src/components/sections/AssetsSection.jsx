@@ -1,3 +1,4 @@
+import { assetsCsv, downloadText } from "../../utils/safeExport";
 import React, { useState, useRef } from "react";
 
 const initialAssets = [
@@ -49,10 +50,7 @@ export default function AssetsSection() {
         </div>
         <div className="header-actions-group">
           <button className="btn-secondary" onClick={() => {
-            const csv = "Name,Type,Size,Date\n" + assets.map(a => `"${a.name}",${a.type},${a.size},${a.date}`).join("\n");
-            const blob = new Blob([csv], { type: "text/csv" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a"); a.href = url; a.download = "labelflow-assets.csv"; a.click();
+            downloadText(assetsCsv(assets), "text/csv;charset=utf-8", "labelflow-assets.csv");
           }}><i className="fas fa-download"></i> Download All</button>
           <button className="btn-primary" onClick={() => fileInputRef.current?.click()}>
             <i className="fas fa-upload"></i> Upload Assets

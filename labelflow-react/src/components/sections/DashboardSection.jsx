@@ -12,9 +12,9 @@ const INSIGHT_POOL = [
 ];
 
 const activities = [
-  { icon: "fas fa-upload", text: "<strong>New track uploaded</strong> by Luna Nova", time: "2 hours ago" },
-  { icon: "fas fa-bullhorn", text: '<strong>Campaign launched</strong> for "Summer Vibes" EP', time: "5 hours ago" },
-  { icon: "fas fa-handshake", text: "<strong>Collaboration secured</strong> with Metro FM", time: "1 day ago" },
+  { icon: "fas fa-upload", title: "New track uploaded", detail: " by Luna Nova", time: "2 hours ago" },
+  { icon: "fas fa-bullhorn", title: "Campaign launched", detail: ' for "Summer Vibes" EP', time: "5 hours ago" },
+  { icon: "fas fa-handshake", title: "Collaboration secured", detail: " with Metro FM", time: "1 day ago" },
 ];
 
 const events = [
@@ -40,7 +40,7 @@ export default function DashboardSection() {
   };
 
   const shareReport = () => {
-    const text = "LabelFlow Report\n" + insights.map(i => "• " + i.text).join("\n");
+    const text = "LabelFlow Demo Report (example insights)\n" + insights.map(i => "• " + i.text).join("\n");
     navigator.clipboard.writeText(text).then(() => {
       setShareMsg("Report copied to clipboard!");
       setTimeout(() => setShareMsg(""), 3000);
@@ -93,7 +93,7 @@ export default function DashboardSection() {
               <div className="activity-item" key={i}>
                 <div className="activity-icon"><i className={a.icon}></i></div>
                 <div className="activity-info">
-                  <p dangerouslySetInnerHTML={{ __html: a.text }} />
+                  <p><strong>{a.title}</strong>{a.detail}</p>
                   <span>{a.time}</span>
                 </div>
               </div>

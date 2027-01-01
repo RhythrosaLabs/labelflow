@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import Chart from "chart.js/auto";
 
 const GEO_DATA = [
   { city: "Los Angeles", pct: 22 },
@@ -16,9 +17,6 @@ export default function AnalyticsSection() {
   const revenueChart = useRef(null);
 
   useEffect(() => {
-    const Chart = window.Chart;
-    if (!Chart) return;
-
     if (streamsChart.current) { streamsChart.current.destroy(); }
     if (revenueChart.current) { revenueChart.current.destroy(); }
 
