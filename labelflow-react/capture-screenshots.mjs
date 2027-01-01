@@ -11,7 +11,11 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.join(__dirname, "../docs/screenshots");
-const BASE_URL = "http://localhost:5174";
+const BASE_URL = process.env.LABELFLOW_SCREENSHOT_URL || "http://127.0.0.1:5173";
+const target = new URL(BASE_URL);
+if (target.protocol !== "http:" || !["127.0.0.1", "localhost", "[::1]"].includes(target.hostname)) {
+  throw new Error("Screenshot capture accepts a local HTTP development or preview server only.");
+}
 
 // navLabel must match exactly the <span> text inside the .nav-item div in Sidebar.jsx
 const SECTIONS = [
@@ -43,8 +47,7 @@ async function clickNavByLabel(page, label) {
 (async () => {
   console.log("Launching Puppeteer…");
   const browser = await puppeteer.launch({
-    headless: "new",
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    headless: true,
   });
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900 });
